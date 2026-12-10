@@ -4,20 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ead9d5">
+<meta name="theme-color" content="#ead5d2">
 <title>Mis 15 | Jazmín</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root{
   --pink:#ead5d2;
   --pink-light:#f7eeeb;
-  --nude:#e7d4c8;
   --gold:#b99a72;
   --gold-light:#dfc6a3;
-  --text:#69544d;
+  --text:#29201e;
   --white:#fffaf7;
   --serif:'Cormorant Garamond',serif;
   --script:'Great Vibes',cursive;
@@ -25,7 +25,12 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+
+html{
+  scroll-behavior:smooth;
+  scroll-snap-type:y proximity;
+}
+
 body{
   margin:0;
   background:var(--pink-light);
@@ -33,76 +38,159 @@ body{
   font-family:var(--sans);
   overflow-x:hidden;
 }
-button,a{font:inherit;-webkit-tap-highlight-color:transparent}
+
+body.locked{overflow:hidden}
+
+button,a{font:inherit}
 button{cursor:pointer}
 img{max-width:100%;display:block}
 
-/* FONDO DECORATIVO */
 body:before{
   content:"";
   position:fixed;
   inset:0;
   pointer-events:none;
   z-index:0;
-  opacity:.18;
-  background-image:radial-gradient(#b99a72 0.6px,transparent 0.6px);
+  opacity:.10;
+  background-image:radial-gradient(#b99a72 .6px,transparent .6px);
   background-size:18px 18px;
 }
 
 main,footer{position:relative;z-index:1}
 
 /* PORTADA */
-.cover{
+
+.hero{
   min-height:100svh;
-  display:grid;
-  place-items:center;
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   position:relative;
   overflow:hidden;
+  padding:25px;
   text-align:center;
-  padding:35px 22px;
-  background:
-    linear-gradient(180deg,rgba(45,29,30,.15),rgba(45,29,30,.5)),
-    url('fotos/portada.jpg') center/cover;
-  color:white;
   scroll-snap-align:start;
+  background:
+    linear-gradient(180deg,rgba(35,23,25,.2),rgba(35,23,25,.55)),
+    url('fotos/principal.jpg') center/cover no-repeat;
 }
-.cover:before,.cover:after{
+
+.hero:before{
   content:"";
   position:absolute;
-  inset:17px;
-  border:1px solid rgba(255,245,230,.8);
+  inset:15px;
+  border:1px solid rgba(255,255,255,.7);
   pointer-events:none;
 }
-.cover:after{inset:24px;border-color:rgba(255,245,230,.35)}
-.cover-inner{position:relative;z-index:2;max-width:600px}
-.cover .small-title{
-  font-size:.7rem;
-  letter-spacing:.35em;
+
+.hero-inner{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:650px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.hero-kicker{
+  font-size:.72rem;
+  letter-spacing:.4em;
+  color:#fff;
+  margin-bottom:20px;
   text-transform:uppercase;
 }
-.cover h1{
-  font:clamp(5rem,17vw,9rem)/.9 var(--script);
-  margin:28px 0 12px;
+
+.hero h1{
+  font:clamp(5.5rem,20vw,9rem)/1 var(--script);
+  color:#fff8f0;
   font-weight:400;
-  text-shadow:0 3px 18px #0005;
+  margin:0;
+  text-shadow:0 4px 20px #0005;
 }
-.cover p{
-  color:white;
-  letter-spacing:.28em;
-  font-size:.75rem;
-  text-transform:uppercase;
+
+.hero-line{
+  width:90px;
+  height:1px;
+  background:#fff;
+  margin:27px auto;
 }
-.cover-ornament{
-  font:2.2rem var(--serif);
-  color:var(--gold-light);
-  margin:22px 0;
+
+/* POPUP DE BIENVENIDA */
+
+.welcome-overlay{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(35,23,25,.68);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  opacity:1;
+  visibility:visible;
+  transition:opacity .8s ease,visibility .8s ease;
+}
+
+.welcome-overlay.hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.welcome-box{
+  width:min(100%,420px);
+  min-height:420px;
+  padding:40px 25px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:rgba(255,250,247,.98);
+  border:1px solid var(--gold-light);
+  outline:1px solid rgba(185,154,114,.4);
+  outline-offset:7px;
+  box-shadow:0 20px 70px #28191b35;
+  animation:modalIn 1s both;
+}
+
+.welcome-kicker{
+  font-size:.68rem;
+  letter-spacing:.3em;
+  margin-bottom:15px;
+  color:#705d51;
+}
+
+.welcome-name{
+  font:clamp(4.5rem,17vw,6rem)/1 var(--script);
+  color:#29201e;
+}
+
+.welcome-ornament{
+  color:var(--gold);
+  font:1.7rem var(--serif);
+  margin:20px 0;
+}
+
+.welcome-box p{
+  font:1.1rem/1.6 var(--serif);
+  margin:10px 0 28px;
+  color:#413532;
 }
 
 /* BOTONES */
+
 .btn{
   display:inline-flex;
-  justify-content:center;
   align-items:center;
+  justify-content:center;
   gap:10px;
   padding:14px 27px;
   border:1px solid var(--gold);
@@ -111,138 +199,97 @@ main,footer{position:relative;z-index:1}
   text-decoration:none;
   text-transform:uppercase;
   font-size:.68rem;
-  letter-spacing:.16em;
+  letter-spacing:.15em;
   transition:.35s;
 }
+
 .btn:hover{
   background:transparent;
   color:var(--gold);
   transform:translateY(-3px);
 }
+
 .btn-outline{
   background:transparent;
-  color:var(--gold);
-}
-.btn-outline:hover{background:var(--gold);color:white}
-
-/* MODAL DE BIENVENIDA */
-.welcome-overlay{
-  position:fixed;
-  inset:0;
-  z-index:100;
-  display:grid;
-  place-items:center;
-  padding:20px;
-  background:rgba(35,23,25,.48);
-  backdrop-filter:blur(9px);
-  -webkit-backdrop-filter:blur(9px);
-  transition:opacity .8s,visibility .8s;
-}
-.welcome-overlay.hidden{
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-}
-.welcome-box{
-  width:min(100%,440px);
-  padding:55px 28px;
-  text-align:center;
-  color:var(--text);
-  background:rgba(255,250,247,.94);
-  border:1px solid var(--gold-light);
-  outline:1px solid rgba(185,154,114,.35);
-  outline-offset:8px;
-  box-shadow:0 20px 70px #28191b35;
-  animation:modalIn 1s both;
-}
-.welcome-box .script{
-  font:3.5rem var(--script);
-  color:var(--gold);
-  margin:10px 0;
-}
-.welcome-box h2{
-  font:1rem var(--serif);
-  letter-spacing:.25em;
-  font-weight:400;
-  text-transform:uppercase;
-}
-.welcome-box p{
-  font:1rem var(--serif);
-  color:var(--text);
-  margin:20px 0 28px;
+  color:#806544;
 }
 
 /* SECCIONES */
+
 .section{
   min-height:100svh;
+  min-height:100dvh;
   display:flex;
   justify-content:center;
   align-items:center;
   position:relative;
   padding:65px 22px;
   text-align:center;
-  scroll-snap-align:start;
   overflow:hidden;
+  scroll-snap-align:start;
 }
-.section-inner{width:min(100%,850px);margin:auto;position:relative;z-index:1}
-.section.alt{background:rgba(234,213,210,.42)}
-.section.white{background:rgba(255,250,247,.72)}
+
+.section.white{background:#fffaf7}
+.section.alt{background:#ead5d2}
+
+.section-inner{
+  width:min(100%,850px);
+  margin:auto;
+  position:relative;
+}
+
 .section-kicker{
-  color:var(--gold);
-  font-size:.65rem;
-  letter-spacing:.32em;
+  color:#806544;
+  font-size:.67rem;
+  letter-spacing:.3em;
   text-transform:uppercase;
   margin-bottom:12px;
 }
+
 .section-title{
   font:clamp(2.8rem,8vw,4.7rem)/1.05 var(--script);
   font-weight:400;
-  color:var(--gold);
+  color:#29201e;
   margin:8px 0 22px;
 }
+
 .section p{
-  font:1.15rem/1.7 var(--serif);
-  color:var(--text);
+  font:1.2rem/1.7 var(--serif);
+  color:#413532;
 }
+
 .ornament{
   color:var(--gold);
   font:2rem var(--serif);
   margin:18px 0;
 }
+
 .decorative-line{
   width:90px;
   height:1px;
-  background:var(--gold-light);
+  background:var(--gold);
   margin:25px auto;
 }
 
-/* HERO */
-.hero{
-  min-height:100svh;
-  background:
-    linear-gradient(180deg,rgba(48,31,31,.22),rgba(48,31,31,.65)),
-    url('fotos/principal.jpg') center/cover;
-  color:white;
-}
-.hero:before{
-  content:"";
-  position:absolute;
-  inset:18px;
-  border:1px solid rgba(255,255,255,.65);
-}
-.hero .section-kicker,.hero p{color:white}
-.hero .section-title{
-  font-size:clamp(5rem,17vw,9rem);
-  color:#fff4e8;
-  margin:25px 0;
-}
-.hero .subtitle{
-  max-width:540px;
-  margin:0 auto;
-  font-size:1.35rem;
+/* MENSAJE */
+
+.intro-section{background:#ead5d2!important}
+
+.intro-message{
+  max-width:570px;
+  margin:30px auto!important;
+  font-size:clamp(1.5rem,5vw,2.1rem)!important;
+  line-height:1.5!important;
+  color:#171312!important;
 }
 
-/* CUENTA REGRESIVA */
+.intro-subtitle{
+  max-width:520px;
+  margin:0 auto;
+}
+
+/* CONTADOR */
+
 .countdown{
   display:flex;
   justify-content:center;
@@ -250,46 +297,62 @@ main,footer{position:relative;z-index:1}
   margin:40px auto 15px;
   flex-wrap:wrap;
 }
+
 .timebox{
   min-width:75px;
   padding:15px 10px;
   border:1px solid var(--gold-light);
-  background:rgba(255,255,255,.35);
+  background:rgba(255,255,255,.55);
 }
+
 .timebox strong{
   display:block;
   font:clamp(2rem,7vw,3.4rem) var(--serif);
-  color:var(--gold);
+  color:#29201e;
   font-weight:400;
 }
+
 .timebox span{
   font-size:.58rem;
   letter-spacing:.15em;
+  color:#51443d;
   text-transform:uppercase;
 }
 
-/* FIESTA */
+/* DETALLES */
+
 .details{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:15px;
   margin:38px 0;
 }
+
 .detail{
   padding:25px 12px;
   border:1px solid var(--gold-light);
-  background:rgba(255,255,255,.4);
+  background:rgba(255,255,255,.55);
 }
-.detail .symbol{font:2rem var(--serif);color:var(--gold)}
+
+.detail .symbol{
+  font:2rem var(--serif);
+  color:var(--gold);
+}
+
 .detail h3{
   font:1.6rem var(--script);
-  color:var(--gold);
+  color:#29201e;
   font-weight:400;
   margin:10px 0 5px;
 }
-.detail p{font-size:1rem;margin:0}
 
-/* FOTOS DE JAZMÍN */
+.detail p{
+  font-size:1rem;
+  margin:0;
+}
+
+/* FOTOS */
+
 .photo-grid{
   display:grid;
   grid-template-columns:1.1fr .9fr;
@@ -297,78 +360,96 @@ main,footer{position:relative;z-index:1}
   max-width:680px;
   margin:35px auto;
 }
+
 .photo-grid img{
   width:100%;
   height:230px;
   object-fit:cover;
   border:5px solid white;
   box-shadow:0 8px 25px #60463d18;
-  transition:transform .5s;
 }
-.photo-grid img:hover{transform:scale(1.025)}
+
 .photo-grid img:first-child{
   grid-row:span 2;
   height:473px;
 }
 
+.photo-grid img:nth-child(5) {
+  grid-row: span 2;
+  height: 473px;
+}
+
+.photo-grid img:nth-child(7) {
+  grid-row: span 2;
+  height: 473px;
+}
 /* DRESS CODE */
+
 .dress-card{
   max-width:580px;
   margin:30px auto;
-  padding:35px 25px;
+  padding:40px 25px;
   border:1px solid var(--gold-light);
-  background:rgba(255,255,255,.55);
+  background:rgba(255,255,255,.6);
 }
+
 .dress-word{
-  font:3.2rem var(--serif);
-  color:var(--gold);
+  font:clamp(2.5rem,8vw,3.5rem) var(--serif);
+  color:#29201e;
   margin:15px 0;
 }
-.dress-icon{font:2rem var(--serif);color:var(--gold)}
 
-/* MODAL REFERENCIAS */
-.references-modal{
-  position:fixed;
-  inset:0;
-  z-index:120;
-  display:none;
-  place-items:center;
-  padding:20px;
-  background:rgba(35,23,25,.78);
-  backdrop-filter:blur(8px);
+.dress-subtitle{
+  font-size:.67rem!important;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#806544!important;
+  margin:30px 0 18px!important;
 }
-.references-modal.open{display:grid}
-.references-box{
-  width:min(100%,850px);
-  max-height:90svh;
-  overflow:auto;
-  background:var(--white);
-  padding:25px;
-  text-align:center;
+
+.color-group{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:17px;
+  flex-wrap:wrap;
+  margin:20px auto 28px;
+}
+
+.color-circle{
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  border:1px solid rgba(0,0,0,.12);
+  box-shadow:0 3px 9px #00000012;
   position:relative;
+  transition:transform .3s;
 }
-.close-modal{
+
+.color-circle:hover{transform:scale(1.15)}
+
+.color-circle.accepted{border:1px solid #c9b9a7}
+.color-circle.avoided{border:1px solid #d7c5c5}
+
+.color-circle.avoided:after{
+  content:"";
   position:absolute;
-  top:10px;
-  right:15px;
-  border:0;
-  background:none;
-  color:var(--gold);
-  font-size:2rem;
+  width:57px;
+  height:1px;
+  background:#a35f5f;
+  top:50%;
+  left:-8px;
+  transform:rotate(-45deg);
 }
-.reference-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin-top:25px;
-}
-.reference-grid img{
-  width:100%;
-  height:260px;
-  object-fit:cover;
+
+.dress-note{
+  font-size:1rem!important;
+  max-width:420px;
+  margin:20px auto 0!important;
 }
 
 /* MAPA */
+
 .map-frame{
   width:100%;
   height:350px;
@@ -376,29 +457,45 @@ main,footer{position:relative;z-index:1}
   box-shadow:0 8px 25px #60463d18;
   margin:28px 0;
 }
-.map-frame iframe{width:100%;height:100%;border:0}
+
+.map-frame iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
 
 /* TARJETAS */
+
 .info-card{
   max-width:600px;
   margin:25px auto;
   padding:30px 25px;
-  background:rgba(255,255,255,.55);
+  background:rgba(255,255,255,.6);
   border:1px solid var(--gold-light);
 }
+
 .info-card h3{
   font:2rem var(--script);
-  color:var(--gold);
+  color:#29201e;
   font-weight:400;
 }
-.info-list{list-style:none;padding:0;text-align:left}
+
+.info-list{
+  list-style:none;
+  padding:0;
+  text-align:left;
+}
+
 .info-list li{
   padding:11px 0;
   border-bottom:1px solid #b99a7230;
   font-size:.85rem;
+  color:#413532;
   overflow-wrap:anywhere;
 }
-.info-list b{color:var(--gold);font-weight:600}
+
+.info-list b{color:#765b3e}
+
 input{
   width:100%;
   padding:14px;
@@ -407,23 +504,34 @@ input{
   border:1px solid var(--gold-light);
   color:var(--text);
   outline:none;
-  font: .9rem var(--sans);
+  font:.9rem var(--sans);
 }
+
 input:focus{border-color:var(--gold)}
-.status{font-size:.8rem;margin-top:12px;min-height:22px}
+
+.status{
+  font-size:.8rem;
+  margin-top:12px;
+  min-height:22px;
+}
 
 /* CIERRE */
+
 .closing{
   min-height:100svh;
+  min-height:100dvh;
   color:white;
   background:
     linear-gradient(180deg,rgba(48,31,31,.3),rgba(48,31,31,.7)),
     url('fotos/recuerdo-3.jpg') center/cover;
 }
-.closing .section-title{font-size:clamp(4rem,14vw,7rem);color:#fff4e8}
+
+.closing .section-title{color:#fff8f0}
 .closing p{color:white}
+.closing .section-kicker{color:white}
 
 /* MÚSICA */
+
 .music-btn{
   position:fixed;
   right:20px;
@@ -434,455 +542,940 @@ input:focus{border-color:var(--gold)}
   border-radius:50%;
   border:1px solid var(--gold);
   background:rgba(255,250,247,.95);
-  color:var(--gold);
+  color:#806544;
   font-size:1.3rem;
   box-shadow:0 5px 20px #0002;
 }
+
 .music-btn.playing{animation:musicPulse 2s infinite}
 
 /* ANIMACIONES */
+
 .reveal{
   opacity:0;
-  transform:translateY(35px);
-  transition:opacity 1s ease,transform 1s ease;
+  filter:blur(14px);
+  transform:translateY(55px);
+  transition:
+    opacity .9s ease,
+    filter 1s ease,
+    transform 1s cubic-bezier(.2,.7,.2,1);
+  will-change:opacity,transform,filter;
 }
-.reveal.visible{opacity:1;transform:translateY(0)}
-.float{animation:float 5s ease-in-out infinite}
-@keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-12px)}
+
+.reveal.visible{
+  opacity:1;
+  filter:blur(0);
+  transform:translateY(0);
 }
+
+.reveal-item{
+  opacity:0;
+  filter:blur(10px);
+  transform:translateY(30px);
+  transition:
+    opacity .85s ease,
+    filter .9s ease,
+    transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible .reveal-item{
+  opacity:1;
+  filter:blur(0);
+  transform:translateY(0);
+}
+
+.reveal.visible .reveal-item:nth-child(1){transition-delay:.1s}
+.reveal.visible .reveal-item:nth-child(2){transition-delay:.25s}
+.reveal.visible .reveal-item:nth-child(3){transition-delay:.4s}
+.reveal.visible .reveal-item:nth-child(4){transition-delay:.55s}
+.reveal.visible .reveal-item:nth-child(5){transition-delay:.7s}
+.reveal.visible .reveal-item:nth-child(6){transition-delay:.85s}
+
+.slide-left,.slide-right{
+  opacity:0;
+  filter:blur(10px);
+  transition:1s ease;
+}
+
+.slide-left{transform:translateX(-50px)}
+.slide-right{transform:translateX(50px)}
+
+.reveal.visible .slide-left,
+.reveal.visible .slide-right{
+  opacity:1;
+  filter:blur(0);
+  transform:translateX(0);
+}
+
+.photo-grid img{
+  opacity:0;
+  filter:blur(12px);
+  transform:scale(.92) translateY(25px);
+  transition:1.1s ease;
+}
+
+.reveal.visible .photo-grid img{
+  opacity:1;
+  filter:blur(0);
+  transform:scale(1) translateY(0);
+}
+
+.reveal.visible .photo-grid img:nth-child(2){transition-delay:.2s}
+.reveal.visible .photo-grid img:nth-child(3){transition-delay:.4s}
+
+.details .detail,.dress-card,.info-card{
+  transition:transform .5s,box-shadow .5s;
+}
+
+.details .detail:hover,.dress-card:hover,.info-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 30px #60463d15;
+}
+
 @keyframes modalIn{
   from{opacity:0;transform:translateY(25px) scale(.96)}
   to{opacity:1;transform:translateY(0) scale(1)}
 }
+
 @keyframes musicPulse{
   0%,100%{box-shadow:0 0 0 0 #b99a7240}
   50%{box-shadow:0 0 0 10px #b99a7200}
 }
 
+/* RESPONSIVE */
+
 @media(max-width:650px){
+
   .section{padding:55px 18px}
-  .details{grid-template-columns:1fr;gap:10px}
+
+  .hero{
+    min-height:100svh;
+    min-height:100dvh;
+    padding:25px 24px;
+  }
+
+  .photo-grid img:nth-child(5) {
+  height: 328px;
+  grid-row: span 2;
+}
+.photo-grid img:nth-child(7) {
+  grid-row: span 2;
+  height: 473px;
+}
+  .hero h1{font-size:clamp(5rem,21vw,7rem)}
+  .hero-kicker{font-size:.65rem}
+
+  .details{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+
   .detail{padding:17px}
+
   .photo-grid{gap:8px}
   .photo-grid img{height:160px}
   .photo-grid img:first-child{height:328px}
-  .reference-grid{grid-template-columns:1fr 1fr}
-  .reference-grid img{height:190px}
+
   .map-frame{height:280px}
-  .welcome-box{padding:45px 22px}
+
+  .welcome-box{
+    min-height:400px;
+    padding:35px 22px;
+  }
+
+  .color-circle{
+    width:39px;
+    height:39px;
+  }
 }
+
 @media(max-width:370px){
   .timebox{min-width:65px}
-  .reference-grid{grid-template-columns:1fr}
-  .reference-grid img{height:240px}
+  .hero h1{font-size:5rem}
 }
+
 @media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+
+  .reveal,.reveal-item,.slide-left,.slide-right,
+  .photo-grid img{
+    opacity:1!important;
+    filter:none!important;
+    transform:none!important;
+    transition:none!important;
+  }
+
   *,*:before,*:after{
     animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-    scroll-behavior:auto!important;
   }
 }
 </style>
 </head>
 
-<body>
+<body class="locked">
 
-<!-- INVITACIÓN VISIBLE DETRÁS DEL POPUP -->
-<main id="invitation">
+<main>
 
-  <section class="hero">
-    <div class="section-inner reveal">
-      <div class="section-kicker">Mis quince años</div>
-      <div class="ornament">✧</div>
-      <h1 class="section-title">Jazmín</h1>
-      <p class="subtitle">Llegó esta gran noche, ¡y qué más lindo que compartirla con vos!</p>
-      <div class="ornament">❀</div>
-      <div class="section-kicker">Una noche para recordar</div>
+<!-- 1. PORTADA -->
+<section class="hero">
+  <div class="hero-inner reveal">
+
+    <div class="hero-kicker reveal-item">
+      MIS QUINCE AÑOS
     </div>
-  </section>
 
-  <section class="section white">
-    <div class="section-inner reveal">
-      <div class="section-kicker">El gran momento se acerca</div>
-      <h2 class="section-title">Falta cada vez menos</h2>
-      <p>Prepará tu mejor look, ¡nos espera una noche increíble!</p>
-      <div class="ornament">✧</div>
-      <div class="countdown">
-        <div class="timebox"><strong id="days">00</strong><span>Días</span></div>
-        <div class="timebox"><strong id="hours">00</strong><span>Horas</span></div>
-        <div class="timebox"><strong id="minutes">00</strong><span>Minutos</span></div>
-        <div class="timebox"><strong id="seconds">00</strong><span>Segundos</span></div>
-      </div>
-    </div>
-  </section>
+    <h1 class="reveal-item">Jazmín</h1>
 
-  <section class="section alt">
-    <div class="section-inner reveal">
-      <div class="section-kicker">Una noche especial</div>
-      <h2 class="section-title">La fiesta</h2>
-      <div class="decorative-line"></div>
+    <div class="hero-line reveal-item"></div>
 
-      <div class="details">
-        <div class="detail">
-          <div class="symbol">✧</div>
-          <h3>Fecha</h3>
-          <p id="eventDateText"></p>
-        </div>
-        <div class="detail">
-          <div class="symbol">◷</div>
-          <h3>Horario</h3>
-          <p id="eventTime"></p>
-        </div>
-        <div class="detail">
-          <div class="symbol">⌖</div>
-          <h3>Lugar</h3>
-          <p id="eventPlace"></p>
-        </div>
-      </div>
-
-      <p>¡Te espero para compartir una noche inolvidable!</p>
-      <div class="ornament">❀</div>
-      <div class="map-frame">
-        <iframe id="mapsFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOTOS DE JAZMÍN ANTES DEL DRESS CODE -->
-  <section class="section white">
-    <div class="section-inner reveal">
-      <div class="section-kicker">Un poquito de mí</div>
-      <h2 class="section-title">Mis momentos</h2>
-      <p>Quiero compartir con vos algunos recuerdos especiales.</p>
-      <div class="photo-grid">
-        <img src="fotos/recuerdo-1.jpg" alt="Jazmín">
-        <img src="fotos/recuerdo-2.jpg" alt="Jazmín">
-        <img src="fotos/recuerdo-3.jpg" alt="Jazmín">
-      </div>
-      <div class="ornament">✧</div>
-    </div>
-  </section>
-
-  <!-- DRESS CODE -->
-  <section class="section alt">
-    <div class="section-inner reveal">
-      <div class="section-kicker">El estilo de la noche</div>
-      <h2 class="section-title">Dress Code</h2>
-      <div class="dress-card">
-        <div class="dress-icon">✧</div>
-        <div class="dress-word" id="dressCode"></div>
-        <p>Elegí tu mejor look y preparate para disfrutar de esta noche tan especial.</p>
-        <button class="btn btn-outline" id="referencesBtn">Ver referencias</button>
-      </div>
-      <p class="small">¡Quiero que seas parte de esta noche con mucho estilo!</p>
-    </div>
-  </section>
-
-  <section class="section white">
-    <div class="section-inner reveal">
-      <div class="section-kicker">Compartí este momento</div>
-      <h2 class="section-title" id="socialName">@jazmin</h2>
-      <p>¡Preparate para esta gran fiesta! Seguime en Instagram y etiquetame en tus fotos y videos.</p>
-      <div class="ornament">❀</div>
-      <a class="btn" id="instagramLink" target="_blank" rel="noopener">Ver Instagram</a>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="section-inner reveal">
-      <div class="section-kicker">Información importante</div>
-      <h2 class="section-title">Tarjeta</h2>
-      <p>Conocé toda la información sobre el valor de la tarjeta.</p>
-      <div class="info-card">
-        <h3>Valor de la tarjeta</h3>
-        <div class="dress-word" id="ticketPrice"></div>
-        <p>Una vez realizado el pago, enviá el comprobante a la organización.</p>
-        <ul class="info-list">
-          <li><b>CBU:</b> <span id="ticketCbu"></span></li>
-          <li><b>Alias:</b> <span id="ticketAlias"></span></li>
-          <li><b>Titular:</b> <span id="ticketHolder"></span></li>
-          <li><b>Banco:</b> <span id="ticketBank"></span></li>
-        </ul>
-        <button class="btn btn-outline copy-btn" data-copy="ticketCbu">Copiar CBU</button>
-        <button class="btn btn-outline copy-btn" data-copy="ticketAlias">Copiar alias</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="section white">
-    <div class="section-inner reveal">
-      <div class="section-kicker">Quiero contar con vos</div>
-      <h2 class="section-title">Confirmación</h2>
-      <p>Escribí tu nombre para confirmar tu asistencia.</p>
-      <div class="info-card">
-        <input id="rsvpName" placeholder="Tu nombre y apellido" maxlength="60">
-        <input id="rsvpPeople" type="number" min="1" max="10" value="1" aria-label="Cantidad de personas">
-        <button class="btn" id="rsvpBtn">Confirmar asistencia</button>
-        <div class="status" id="rsvpStatus"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="section-inner reveal">
-      <div class="section-kicker">Un regalo desde el corazón</div>
-      <h2 class="section-title">Tu cariño es el mejor regalo</h2>
-      <p>El mejor regalo es que vengas, pero si deseás regalarme algo, podés colaborar con mis sueños y anhelos. ¡Muchas gracias!</p>
-      <div class="info-card">
-        <h3>Datos bancarios</h3>
-        <ul class="info-list">
-          <li><b>Titular:</b> <span id="giftHolder"></span></li>
-          <li><b>CBU:</b> <span id="giftCbu"></span></li>
-          <li><b>Alias:</b> <span id="giftAlias"></span></li>
-          <li><b>Banco:</b> <span id="giftBank"></span></li>
-        </ul>
-        <button class="btn btn-outline copy-btn" data-copy="giftAlias">Copiar alias</button>
-      </div>
-      <p>El día del evento también habrá un buzón para dejar obsequios.</p>
-    </div>
-  </section>
-
-  <section class="section closing">
-    <div class="section-inner reveal">
-      <div class="section-kicker">Una noche que quedará en mi corazón</div>
-      <h2 class="section-title">¡Gracias por acompañarme!</h2>
-      <p>Tu presencia hará que esta noche sea inolvidable.</p>
-      <div class="ornament">❀</div>
-      <div class="section-title">Jazmín</div>
-      <div class="section-kicker">Mis quince años</div>
-    </div>
-  </section>
-
-</main>
-
-<footer style="padding:30px;text-align:center;background:#ead5d2;color:#806b61">
-  <div style="font:2.5rem var(--script);color:#b99a72">Jazmín</div>
-  <small>Una invitación creada para compartir momentos inolvidables.</small>
-</footer>
-
-<!-- BIENVENIDA ENCIMA DE LA INVITACIÓN -->
-<section class="welcome-overlay" id="welcome">
-  <div class="welcome-box">
-    <div class="section-kicker">Una noche para recordar</div>
-    <div class="script">Jazmín</div>
-    <h2>Mis quince años</h2>
-    <div class="ornament">✧</div>
-    <p>Preparé esta invitación con mucho cariño.<br>¡Me encantaría que seas parte de este momento!</p>
-    <button class="btn" id="enterBtn">Ingresar a la invitación</button>
   </div>
 </section>
 
-<!-- REFERENCIAS DEL DRESS CODE -->
-<div class="references-modal" id="referencesModal">
-  <div class="references-box">
-    <button class="close-modal" id="closeReferences" aria-label="Cerrar">×</button>
-    <div class="section-kicker">El estilo de la noche</div>
-    <h2 class="section-title">Inspirate</h2>
-    <p>Algunas ideas para elegir tu look.</p>
-    <div class="reference-grid">
-      <img src="fotos/look-1.jpg" alt="Referencia de vestimenta">
-      <img src="fotos/look-2.jpg" alt="Referencia de vestimenta">
-      <img src="fotos/look-3.jpg" alt="Referencia de vestimenta">
-    </div>
-  </div>
-</div>
+<!-- 2. MENSAJE -->
+<section class="section alt intro-section">
+  <div class="section-inner reveal">
 
-<button class="music-btn" id="musicBtn" aria-label="Reproducir música" title="Música">♫</button>
-<audio id="backgroundMusic" loop preload="none">
+    <div class="section-kicker reveal-item">
+      UNA NOCHE INOLVIDABLE
+    </div>
+
+    <h2 class="section-title reveal-item">
+      Una noche para recordar
+    </h2>
+
+    <div class="ornament reveal-item">✧</div>
+
+    <p class="intro-message reveal-item">
+      Llegó esta gran noche, ¡y qué más lindo que compartirla con vos!
+    </p>
+
+    <div class="decorative-line reveal-item"></div>
+
+    <p class="intro-subtitle reveal-item">
+      Quiero celebrar este momento tan especial rodeada de las personas que forman parte de mi vida.
+    </p>
+
+  </div>
+</section>
+
+<!-- 3. CUENTA REGRESIVA -->
+<section class="section white">
+  <div class="section-inner reveal">
+
+    <div class="section-kicker reveal-item">
+      EL GRAN MOMENTO SE ACERCA
+    </div>
+
+    <h2 class="section-title reveal-item">
+      Falta cada vez menos
+    </h2>
+
+    <p class="reveal-item">
+      Prepará tu mejor look, ¡nos espera una noche increíble!
+    </p>
+
+    <div class="ornament reveal-item">✧</div>
+
+    <div class="countdown reveal-item">
+
+      <div class="timebox">
+        <strong id="days">00</strong>
+        <span>Días</span>
+      </div>
+
+      <div class="timebox">
+        <strong id="hours">00</strong>
+        <span>Horas</span>
+      </div>
+
+      <div class="timebox">
+        <strong id="minutes">00</strong>
+        <span>Minutos</span>
+      </div>
+
+      <div class="timebox">
+        <strong id="seconds">00</strong>
+        <span>Segundos</span>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- 4. FIESTA Y MAPA -->
+<section class="section alt">
+  <div class="section-inner reveal">
+
+    <div class="section-kicker reveal-item">
+      UNA NOCHE ESPECIAL
+    </div>
+
+    <h2 class="section-title reveal-item">La fiesta</h2>
+
+    <div class="details">
+
+      <div class="detail">
+        <div class="symbol">✧</div>
+        <h3>Fecha</h3>
+        <p id="eventDateText"></p>
+      </div>
+
+      <div class="detail">
+        <div class="symbol">◷</div>
+        <h3>Horario</h3>
+        <p id="eventTime"></p>
+      </div>
+
+      <div class="detail">
+        <div class="symbol">⌖</div>
+        <h3>Lugar</h3>
+        <p id="eventPlace"></p>
+      </div>
+
+    </div>
+
+    <p class="reveal-item">
+      ¡Te espero para compartir una noche inolvidable!
+    </p>
+
+    <div class="map-frame reveal-item">
+      <iframe id="mapsFrame"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+<!-- 5. FOTOS -->
+<section class="section white">
+  <div class="section-inner reveal">
+
+    <div class="section-kicker reveal-item">UN POQUITO DE MÍ</div>
+
+    <h2 class="section-title reveal-item">Mis momentos</h2>
+
+    <p class="reveal-item">
+      Quiero compartir con vos algunos recuerdos especiales.
+    </p>
+
+    <div class="photo-grid">
+      <img src="fotos/recuerdo-1.jpg" alt="Jazmín">
+      <img src="fotos/recuerdo-2.jpg" alt="Jazmín">
+      <img src="fotos/recuerdo-3.jpg" alt="Jazmín">
+      <img src="fotos/recuerdo-4.jpg" alt="Jazmín">
+      <img src="fotos/recuerdo-5.jpg" alt="Jazmín">
+      <img src="fotos/recuerdo-6.jpg" alt="Jazmín">
+            <img src="fotos/recuerdo-7.jpg" alt="Jazmín">
+      
+
+
+    </div>
+
+    <div class="ornament reveal-item">✧</div>
+
+  </div>
+</section>
+
+<!-- 6. DRESS CODE -->
+<section class="section alt">
+  <div class="section-inner reveal">
+
+    <div class="section-kicker reveal-item">
+      EL ESTILO DE LA NOCHE
+    </div>
+
+    <h2 class="section-title reveal-item">Dress Code</h2>
+
+    <div class="dress-card reveal-item">
+
+      <div class="ornament">✧</div>
+
+      <div class="dress-word">Elegante Sport</div>
+
+      <p>
+        Elegí tu mejor look y preparate para disfrutar de esta noche tan especial.
+      </p>
+
+      <p class="dress-subtitle">Colores aceptados</p>
+
+      <div class="color-group">
+
+        <span class="color-circle accepted" style="background:#e8d9c5" title="Beige"></span>
+        <span class="color-circle accepted" style="background:#d9cbb9" title="Arena"></span>
+        <span class="color-circle accepted" style="background:#c8d0c2" title="Verde salvia"></span>
+        <span class="color-circle accepted" style="background:#d6dce4" title="Celeste"></span>
+        <span class="color-circle accepted" style="background:#b9a6a0" title="Neutro"></span>
+        <span class="color-circle accepted" style="background:#252525" title="Negro"></span>
+
+      </div>
+
+      <p class="dress-subtitle">Colores a evitar</p>
+
+      <div class="color-group">
+
+        <span class="color-circle avoided" style="background:#ffffff" title="Blanco"></span>
+        <span class="color-circle avoided" style="background:#e9a8bd" title="Rosa"></span>
+
+      </div>
+
+      <p class="dress-note">
+        ¡Quiero que seas parte de esta noche con mucho estilo!
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- 7. INSTAGRAM -->
+<section class="section white">
+  <div class="section-inner reveal">
+
+    <div class="section-kicker reveal-item">COMPARTÍ ESTE MOMENTO</div>
+
+    <h2 class="section-title reveal-item" id="socialName">
+      @jazuulcp_
+    </h2>
+
+    <p class="reveal-item">
+      ¡Preparate para esta gran fiesta! Seguime en Instagram y etiquetame en tus fotos y videos.
+    </p>
+
+    <div class="ornament reveal-item">✧</div>
+
+    <a class="btn reveal-item" id="instagramLink"
+       target="_blank" rel="noopener">
+      Ver Instagram
+    </a>
+
+  </div>
+</section>
+
+<!-- 8. TARJETA -->
+<section class="section alt">
+  <div class="section-inner reveal">
+
+    <div class="section-kicker reveal-item">INFORMACIÓN IMPORTANTE</div>
+
+    <h2 class="section-title reveal-item">Tarjeta</h2>
+
+    <p class="reveal-item">
+      Conocé toda la información sobre el valor de la tarjeta.
+    </p>
+
+    <div class="info-card reveal-item">
+
+      <h3>Valor de la tarjeta</h3>
+<p>Adultos:</p>
+      <div class="dress-word" id="ticketPrice"></div>
+<p>Adolescentes:</p>
+      <div class="dress-word" id="ticketPrice2"></div>
+<p>Menores de 12 Años:</p>
+<div class="dress-word">No Pagan</div>
+
+   <h4>HASTA EL 15/02/2027, luego habrá un ajuste de $ 2.000 adicional.</h4>
+      <p>
+        Una vez realizado el pago, enviá el comprobante a la organización. <strong>(mismo número de confirmar asistencia)</strong>
+      </p>
+
+      <h3>Podrás abonar hasta el 05/03/2027</h3>
+
+      <ul class="info-list">
+        <li><b>Alias:</b> <span id="ticketAlias"></span></li>
+        <li><b>Titular:</b> <span id="ticketHolder"></span></li>
+        <li><b>Banco:</b> <span id="ticketBank"></span></li>
+      </ul>
+
+      <button class="btn btn-outline copy-btn" data-copy="ticketAlias">Copiar alias</button>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- 9. CONFIRMACIÓN -->
+<section class="section white">
+  <div class="section-inner reveal">
+
+    <div class="section-kicker reveal-item">QUIERO CONTAR CON VOS</div>
+
+    <h2 class="section-title reveal-item">Confirmación</h2>
+
+    <p class="reveal-item">
+      Escribí tu nombre y la cantidad de personas para confirmar tu asistencia.
+    </p>
+
+    <div class="info-card reveal-item">
+
+      <input id="rsvpName" placeholder="Tu nombre y apellido" maxlength="60">
+
+      <input id="rsvpPeople" type="number" min="1" max="10"
+        value="1" aria-label="Cantidad de personas">
+
+      <button class="btn" id="rsvpBtn">Confirmar asistencia</button>
+
+      <div class="status" id="rsvpStatus"></div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- 10. REGALOS -->
+<section class="section alt">
+  <div class="section-inner reveal">
+
+    <div class="section-kicker reveal-item">UN REGALO DESDE EL CORAZÓN</div>
+
+    <h2 class="section-title reveal-item">
+      Tu cariño es el mejor regalo
+    </h2>
+
+    <p class="reveal-item">
+      El mejor regalo es que vengas, pero si deseás regalarme algo, podés colaborar con mis sueños y anhelos.
+    </p>
+
+  
+
+    <p class="reveal-item">
+     ¡Muchas gracias!
+    </p>
+
+  </div>
+</section>
+
+<!-- 11. CIERRE -->
+<section class="section closing">
+  <div class="section-inner reveal">
+
+    <div class="section-kicker reveal-item">
+      UNA NOCHE QUE QUEDARÁ EN MI CORAZÓN
+    </div>
+
+    <h2 class="section-title reveal-item">
+      ¡Gracias por acompañarme!
+    </h2>
+
+    <p class="reveal-item">
+      Tu presencia hará que esta noche sea inolvidable.
+    </p>
+
+    <div class="ornament reveal-item">✧</div>
+
+    <div class="section-title reveal-item">Jazmín</div>
+
+    <div class="section-kicker reveal-item">MIS QUINCE AÑOS</div>
+
+  </div>
+</section>
+
+</main>
+
+<footer style="padding:30px;text-align:center;background:#ead5d2;color:#413532">
+  <div style="font:2.5rem var(--script);color:#806544">Jazmín</div>
+  <small>Una invitación creada para compartir momentos inolvidables.</small>
+</footer>
+
+<!-- POPUP DE INGRESO -->
+<section class="welcome-overlay" id="welcome">
+
+  <div class="welcome-box">
+
+    <div class="welcome-kicker">MIS QUINCE AÑOS</div>
+
+    <div class="welcome-name">Jazmín</div>
+
+    <div class="welcome-ornament">✧ ❀ ✧</div>
+
+    <p>
+      Preparé esta invitación con mucho cariño.
+      ¡Me encantaría que seas parte de este momento!
+    </p>
+
+    <button class="btn" id="enterBtn">
+      Ingresar a mi invitación
+    </button>
+
+  </div>
+
+</section>
+
+<!-- MÚSICA -->
+<button class="music-btn" id="musicBtn" aria-label="Reproducir música">
+  ♫
+</button>
+
+<audio id="backgroundMusic" loop preload="auto">
   <source src="musica.mp3" type="audio/mpeg">
 </audio>
 
 <script>
+
 /* ==========================================
-   PERSONALIZACIÓN DE LA INVITACIÓN
+   PERSONALIZACIÓN
 ========================================== */
+
 const CONFIG = {
-  nombre: "Jazmín",
-  instagramUsuario: "@jazmin",
-  instagramUrl: "https://www.instagram.com/",
-  fechaEvento: "2027-03-13T21:00:00",
-  fechaTexto: "Sábado 13 de marzo de 2027",
-  horario: "21:00 a 05:00 hs.",
-  lugar: "Salón de eventos",
-  direccion: "COMPLETAR DIRECCIÓN DEL SALÓN",
-  dressCode: "Elegante",
-  precioTarjeta: "$ ...",
 
-  tarjeta: {
-    cbu:"0000000000000000000000",
-    alias:"alias.tarjeta",
-    titular:"Nombre Apellido",
-    banco:"Banco"
+  nombre:"Jazmín",
+
+  instagramUsuario:"@jazuulcp_",
+  instagramUrl:"https://www.instagram.com/jazuulcp_",
+
+  // 13 de marzo de 2027, 21:00 hs.
+  fechaEvento:"2027-03-13T21:00:00",
+
+  fechaTexto:"Sábado 13 de marzo de 2027",
+  horario:"21:00 a 05:00 hs.",
+
+  lugar:"Salón de eventos, Astor Piazzolla, Valle de Alta Gracia, Anisacate",
+  direccion:"@-31.696240, -64.426476",
+
+  precioTarjeta:"$35.000",
+precioTarjeta2:"$25.000",
+  tarjeta:{
+    
+    alias:"FOCA.CONFIESO.VOCAL",
+    titular:"Daiana Karem Ceballos",
+    banco:"Banco Macro"
   },
 
-  regalo: {
-    cbu:"0000000000000000000000",
-    alias:"alias.regalo",
-    titular:"Nombre Apellido",
-    banco:"Banco"
-  },
+ 
 
-  whatsapp: "5491112345678"
+  whatsapp:"5493515594385"
+
 };
 
+
 /* ==========================================
-   CARGA DE INFORMACIÓN
+   FUNCIONES GENERALES
 ========================================== */
+
 const $ = id => document.getElementById(id);
-const setText = (id,value) => $(id).textContent = value;
+
+function setText(id,value){
+  const element=$(id);
+  if(element) element.textContent=value;
+}
+
+
+/* ==========================================
+   CARGAR DATOS
+========================================== */
 
 function init(){
+
   setText("socialName",CONFIG.instagramUsuario);
+
   setText("eventDateText",CONFIG.fechaTexto);
   setText("eventTime",CONFIG.horario);
   setText("eventPlace",CONFIG.lugar);
-  setText("dressCode",CONFIG.dressCode);
-  setText("ticketPrice",CONFIG.precioTarjeta);
 
+  setText("ticketPrice",CONFIG.precioTarjeta);
+setText("ticketPrice2",CONFIG.precioTarjeta2);
   $("instagramLink").href=CONFIG.instagramUrl;
 
-  const mapUrl="https://www.google.com/maps?q="+encodeURIComponent(CONFIG.direccion)+"&output=embed";
-  $("mapsFrame").src=mapUrl;
+  $("mapsFrame").src=
+    "https://www.google.com/maps?q="+
+    encodeURIComponent(CONFIG.direccion)+
+    "&output=embed";
 
   const fields=[
-    ["ticketCbu",CONFIG.tarjeta.cbu],
+
+    
     ["ticketAlias",CONFIG.tarjeta.alias],
     ["ticketHolder",CONFIG.tarjeta.titular],
-    ["ticketBank",CONFIG.tarjeta.banco],
-    ["giftCbu",CONFIG.regalo.cbu],
-    ["giftAlias",CONFIG.regalo.alias],
-    ["giftHolder",CONFIG.regalo.titular],
-    ["giftBank",CONFIG.regalo.banco]
+    ["ticketBank",CONFIG.tarjeta.banco]
+
+   
+
   ];
 
   fields.forEach(([id,value])=>setText(id,value));
+
 }
+
 init();
 
+
 /* ==========================================
-   INGRESO A LA INVITACIÓN Y MÚSICA
+   POPUP Y MÚSICA
 ========================================== */
+
 const audio=$("backgroundMusic");
+const musicBtn=$("musicBtn");
+const welcome=$("welcome");
+const enterBtn=$("enterBtn");
 
-$("enterBtn").addEventListener("click",()=>{
-  $("welcome").classList.add("hidden");
-  window.scrollTo({top:0,behavior:"smooth"});
+let musicStarted=false;
 
-  audio.play().then(()=>{
-    $("musicBtn").textContent="Ⅱ";
-    $("musicBtn").classList.add("playing");
-  }).catch(()=>{
-    $("musicBtn").textContent="♫";
-  });
-});
+enterBtn.addEventListener("click",async()=>{
 
-$("musicBtn").addEventListener("click",()=>{
-  if(audio.paused){
-    audio.play().then(()=>{
-      $("musicBtn").textContent="Ⅱ";
-      $("musicBtn").classList.add("playing");
-    }).catch(()=>{});
-  }else{
-    audio.pause();
-    $("musicBtn").textContent="♫";
-    $("musicBtn").classList.remove("playing");
+  // Intentar reproducir antes de cualquier otra operación,
+  // aprovechando el clic directo del usuario.
+  audio.volume=.5;
+
+  try{
+
+    await audio.play();
+
+    musicStarted=true;
+
+    musicBtn.textContent="Ⅱ";
+    musicBtn.classList.add("playing");
+
+  }catch(error){
+
+    console.error("No se pudo iniciar la música:",error);
+
+    musicBtn.textContent="♫";
+    musicBtn.classList.remove("playing");
+
   }
+
+  // Cerrar el popup
+  welcome.classList.add("hidden");
+  document.body.classList.remove("locked");
+
+  setTimeout(()=>{
+    welcome.style.display="none";
+  },850);
+
 });
+
+// Control flotante de música
+musicBtn.addEventListener("click",async()=>{
+
+  if(audio.paused){
+
+    try{
+
+      await audio.play();
+
+      musicStarted=true;
+      musicBtn.textContent="Ⅱ";
+      musicBtn.classList.add("playing");
+
+    }catch(error){
+
+      console.error("Error al reproducir:",error);
+
+    }
+
+  }else{
+
+    audio.pause();
+
+    musicBtn.textContent="♫";
+    musicBtn.classList.remove("playing");
+
+  }
+
+});
+
+// Sincronizar el icono si el audio se pausa por otro motivo
+audio.addEventListener("pause",()=>{
+  musicBtn.textContent="♫";
+  musicBtn.classList.remove("playing");
+});
+
+audio.addEventListener("play",()=>{
+  musicBtn.textContent="Ⅱ";
+  musicBtn.classList.add("playing");
+});
+
 
 /* ==========================================
    CUENTA REGRESIVA
 ========================================== */
+
 function updateCountdown(){
-  const diff=new Date(CONFIG.fechaEvento).getTime()-Date.now();
+
+  // Fecha y hora local del evento.
+  // Mes 2 = marzo porque JavaScript empieza enero en 0.
+  const target=new Date(2027,2,13,21,0,0).getTime();
+
+  const now=Date.now();
+  const diff=target-now;
 
   if(diff<=0){
-    ["days","hours","minutes","seconds"].forEach(id=>setText(id,"00"));
+
+    ["days","hours","minutes","seconds"].forEach(id=>{
+      setText(id,"00");
+    });
+
     return;
   }
 
-  const values=[
-    Math.floor(diff/86400000),
-    Math.floor(diff/3600000)%24,
-    Math.floor(diff/60000)%60,
-    Math.floor(diff/1000)%60
-  ];
+  const days=Math.floor(diff/86400000);
+  const hours=Math.floor((diff%86400000)/3600000);
+  const minutes=Math.floor((diff%3600000)/60000);
+  const seconds=Math.floor((diff%60000)/1000);
+
+  const values=[days,hours,minutes,seconds];
 
   ["days","hours","minutes","seconds"].forEach((id,i)=>{
     setText(id,String(values[i]).padStart(2,"0"));
   });
+
 }
+
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-/* ==========================================
-   ANIMACIONES AL DESPLAZARSE
-========================================== */
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add("visible");
-    }
-  });
-},{threshold:.12});
-
-document.querySelectorAll(".reveal").forEach(element=>{
-  observer.observe(element);
-});
 
 /* ==========================================
-   REFERENCIAS DEL DRESS CODE
+   ANIMACIONES DE SCROLL
 ========================================== */
-$("referencesBtn").addEventListener("click",()=>{
-  $("referencesModal").classList.add("open");
-});
-$("closeReferences").addEventListener("click",()=>{
-  $("referencesModal").classList.remove("open");
-});
-$("referencesModal").addEventListener("click",e=>{
-  if(e.target===$("referencesModal")){
-    $("referencesModal").classList.remove("open");
-  }
-});
 
-/* ==========================================
-   CONFIRMACIÓN POR WHATSAPP
-========================================== */
-$("rsvpBtn").addEventListener("click",()=>{
-  const name=$("rsvpName").value.trim();
-  const people=Math.max(1,Math.min(10,Number($("rsvpPeople").value)||1));
+function initAnimations(){
 
-  if(name.length<3){
-    setText("rsvpStatus","Escribí al menos 3 letras de tu nombre.");
+  const elements=document.querySelectorAll(".reveal");
+
+  // Mostrar todo si el navegador no soporta el observador
+  if(!("IntersectionObserver" in window)){
+
+    elements.forEach(element=>{
+      element.classList.add("visible");
+    });
+
     return;
   }
 
-  const message=`Hola! Soy ${name}. Quiero confirmar mi asistencia a los 15 de ${CONFIG.nombre}. Cantidad de personas: ${people}.`;
-  const url=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+  const observer=new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+      if(entry.isIntersecting){
+
+        // Se muestra y permanece visible
+        entry.target.classList.add("visible");
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  },{
+    threshold:0.05,
+    rootMargin:"0px 0px -35px 0px"
+  });
+
+  elements.forEach(element=>{
+    observer.observe(element);
+  });
+
+  // Respaldo para la portada y elementos visibles al cargar
+  requestAnimationFrame(()=>{
+
+    elements.forEach(element=>{
+
+      const rect=element.getBoundingClientRect();
+
+      if(rect.top<window.innerHeight && rect.bottom>0){
+        element.classList.add("visible");
+      }
+
+    });
+
+  });
+
+}
+
+if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded",initAnimations);
+}else{
+  initAnimations();
+}
+
+
+/* ==========================================
+   CONFIRMACIÓN WHATSAPP
+========================================== */
+
+$("rsvpBtn").addEventListener("click",()=>{
+
+  const name=$("rsvpName").value.trim();
+
+  const people=Math.max(
+    1,
+    Math.min(10,Number($("rsvpPeople").value)||1)
+  );
+
+  if(name.length<3){
+
+    setText("rsvpStatus","Escribí al menos 3 letras de tu nombre.");
+
+    return;
+  }
+
+  const message=
+    `Hola! Soy ${name}. Quiero confirmar mi asistencia a los 15 de ${CONFIG.nombre}. Cantidad de personas: ${people}.`;
+
+  const url=
+    `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
 
   window.open(url,"_blank","noopener");
-  setText("rsvpStatus","Se abrió WhatsApp para enviar tu confirmación.");
+
+  setText(
+    "rsvpStatus",
+    "Se abrió WhatsApp para enviar tu confirmación."
+  );
+
 });
+
 
 /* ==========================================
    COPIAR DATOS BANCARIOS
 ========================================== */
+
 document.querySelectorAll(".copy-btn").forEach(button=>{
+
   button.addEventListener("click",async()=>{
-    const value=$(button.dataset.copy).textContent;
+
+    const element=$(button.dataset.copy);
+    if(!element)return;
+
+    const value=element.textContent.trim();
 
     try{
+
       await navigator.clipboard.writeText(value);
-      const original=button.textContent;
-      button.textContent="¡Copiado!";
-      setTimeout(()=>button.textContent=original,1500);
+
     }catch(error){
-      setText(button.dataset.copy,value);
+
+      const temp=document.createElement("textarea");
+
+      temp.value=value;
+      temp.style.position="fixed";
+      temp.style.opacity="0";
+
+      document.body.appendChild(temp);
+      temp.select();
+
+      document.execCommand("copy");
+      temp.remove();
+
     }
+
+    const original=button.textContent;
+
+    button.textContent="¡Copiado!";
+
+    setTimeout(()=>{
+      button.textContent=original;
+    },1600);
+
   });
+
 });
+
 </script>
+
 </body>
 </html>
